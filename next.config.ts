@@ -9,16 +9,6 @@ const nextConfig: NextConfig = {
   images: {
     // Static export doesn't support Next.js image optimization
     unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "ui-avatars.com",
-      },
-    ],
   },
 };
 
