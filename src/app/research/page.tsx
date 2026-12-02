@@ -13,8 +13,8 @@ export default function ResearchPage() {
   const researchItems = getAllResearch();
 
   return (
-    <main className="container-minimal pt-10 sm:pt-16 pb-8">
-      <header className="space-y-4 pb-10 sm:pb-12 border-b border-border/70">
+    <main className="container-minimal pt-7 sm:pt-10 pb-4">
+      <header className="space-y-3 pb-6 sm:pb-8 border-b border-border/70">
         <div className="flex items-baseline justify-between gap-4">
           <h1 className="type-page-title">Research</h1>
           <span className="font-mono type-meta text-muted-foreground/80">
@@ -29,7 +29,7 @@ export default function ResearchPage() {
       </header>
 
       {researchItems.length === 0 ? (
-        <p className="py-12 text-muted-foreground">
+        <p className="py-8 text-muted-foreground">
           No research items published yet.
         </p>
       ) : (
@@ -37,7 +37,7 @@ export default function ResearchPage() {
           {researchItems.map((item, index) => (
             <li
               key={item.slug}
-              className="py-8 sm:py-10 first:pt-8 group"
+              className="py-6 sm:py-7 first:pt-6 group"
             >
               <div className="grid grid-cols-1 sm:grid-cols-[6rem_1fr] gap-4 sm:gap-8 items-start">
                 <div className="flex sm:flex-col items-baseline sm:items-start justify-between gap-1.5 font-mono type-meta text-muted-foreground/75">
