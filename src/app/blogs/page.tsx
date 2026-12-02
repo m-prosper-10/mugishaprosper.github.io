@@ -12,8 +12,8 @@ export default function BlogsPage() {
   const posts = getAllBlogs();
 
   return (
-    <main className="container-minimal pt-10 sm:pt-16 pb-8">
-      <header className="space-y-4 pb-10 sm:pb-12 border-b border-border/70">
+    <main className="container-minimal pt-7 sm:pt-10 pb-4">
+      <header className="space-y-3 pb-6 sm:pb-8 border-b border-border/70">
         <div className="flex items-baseline justify-between gap-4">
           <h1 className="type-page-title">Writing</h1>
           <span className="font-mono type-meta text-muted-foreground/80">
@@ -27,7 +27,7 @@ export default function BlogsPage() {
       </header>
 
       {posts.length === 0 ? (
-        <p className="py-12 text-muted-foreground">
+        <p className="py-8 text-muted-foreground">
           No articles published yet.
         </p>
       ) : (
