@@ -21,15 +21,15 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="container-minimal pt-4 sm:pt-12 pb-8 sm:pb-12"
+      className="container-minimal pt-8 sm:pt-10 pb-6 sm:pb-8"
     >
       <motion.div
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: "easeOut" }}
-        className="space-y-6 sm:space-y-8"
+        className="space-y-5 sm:space-y-6"
       >
-        <div className="space-y-3 sm:space-y-4">
+        <div className="space-y-2 sm:space-y-3">
           <h1 className="type-display">Mugisha Prosper</h1>
           <p className="type-lead font-medium text-muted-foreground">
             Just an Engineer.

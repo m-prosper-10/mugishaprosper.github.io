@@ -52,9 +52,9 @@ export default function HomeTabs({
   return (
     <section
       aria-label="Projects, Research, and Articles"
-      className="container-minimal py-8 sm:py-10 border-t border-border/70"
+      className="container-minimal py-6 sm:py-7 border-t border-border/70"
     >
-      <div className="space-y-6">
+      <div className="space-y-4">
         {/* Tab Bar + Contextual Action Link */}
         <div className="flex items-center justify-between gap-4 border-b border-border/60">
           <div
@@ -70,7 +70,7 @@ export default function HomeTabs({
               aria-controls="panel-projects"
               onClick={() => setActiveTab("projects")}
               onKeyDown={(e) => handleKeyDown(e, "projects")}
-              className={`relative inline-flex items-center gap-1.5 sm:gap-2 pb-3.5 type-eyebrow transition-colors cursor-pointer shrink-0 ${
+              className={`relative inline-flex items-center gap-1.5 sm:gap-2 pb-3 type-eyebrow transition-colors cursor-pointer shrink-0 ${
                 activeTab === "projects"
                   ? "text-foreground"
                   : "text-muted-foreground/75 hover:text-foreground"
@@ -98,7 +98,7 @@ export default function HomeTabs({
               aria-controls="panel-research"
               onClick={() => setActiveTab("research")}
               onKeyDown={(e) => handleKeyDown(e, "research")}
-              className={`relative inline-flex items-center gap-1.5 sm:gap-2 pb-3.5 type-eyebrow transition-colors cursor-pointer shrink-0 ${
+              className={`relative inline-flex items-center gap-1.5 sm:gap-2 pb-3 type-eyebrow transition-colors cursor-pointer shrink-0 ${
                 activeTab === "research"
                   ? "text-foreground"
                   : "text-muted-foreground/75 hover:text-foreground"
@@ -126,7 +126,7 @@ export default function HomeTabs({
               aria-controls="panel-articles"
               onClick={() => setActiveTab("articles")}
               onKeyDown={(e) => handleKeyDown(e, "articles")}
-              className={`relative inline-flex items-center gap-1.5 sm:gap-2 pb-3.5 type-eyebrow transition-colors cursor-pointer shrink-0 ${
+              className={`relative inline-flex items-center gap-1.5 sm:gap-2 pb-3 type-eyebrow transition-colors cursor-pointer shrink-0 ${
                 activeTab === "articles"
                   ? "text-foreground"
                   : "text-muted-foreground/75 hover:text-foreground"
@@ -147,7 +147,7 @@ export default function HomeTabs({
             </button>
           </div>
 
-          <div className="hidden sm:block pb-3.5 shrink-0">
+          <div className="hidden sm:block pb-3 shrink-0">
             {activeTab === "projects" && (
               <Link
                 href="/projects"
@@ -202,13 +202,13 @@ export default function HomeTabs({
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="space-y-5"
+            className="space-y-4"
           >
             <ol className="divide-y divide-border/50 border-b border-border/50">
-              {projects.slice(0, 3).map((project, index) => (
+              {projects.slice(0, 5).map((project, index) => (
                 <li
                   key={project.name}
-                  className="py-4 sm:py-5 first:pt-2 flex items-baseline justify-between gap-4 group"
+                  className="py-3.5 sm:py-4 first:pt-1 flex items-baseline justify-between gap-4 group"
                 >
                   <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
                     <span className="text-muted-foreground/65 font-mono type-meta font-semibold w-6 shrink-0">
@@ -277,13 +277,13 @@ export default function HomeTabs({
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="space-y-5"
+            className="space-y-4"
           >
             <div className="divide-y divide-border/50 border-b border-border/50">
               {research.map((item, index) => (
                 <article
                   key={item.slug}
-                  className="py-4 sm:py-5 first:pt-2 group"
+                  className="py-3.5 sm:py-4 first:pt-1 group"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-[6.5rem_1fr] gap-1.5 sm:gap-6 items-baseline">
                     <div className="flex sm:flex-col items-baseline sm:items-start justify-between gap-1.5 font-mono type-meta text-muted-foreground/75">
@@ -346,13 +346,13 @@ export default function HomeTabs({
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="space-y-5"
+            className="space-y-4"
           >
             <div className="divide-y divide-border/50 border-b border-border/50">
               {posts.map((post, index) => (
                 <article
                   key={post.slug}
-                  className="py-4 sm:py-5 first:pt-2 group"
+                  className="py-3.5 sm:py-4 first:pt-1 group"
                 >
                   <Link href={`/blogs/${post.slug}`} className="block">
                     <div className="grid grid-cols-1 sm:grid-cols-[6.5rem_1fr] gap-1.5 sm:gap-6 items-baseline">
