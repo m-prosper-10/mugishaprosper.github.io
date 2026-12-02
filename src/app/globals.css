@@ -3,8 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "SN Pro", ui-sans-serif, system-ui, sans-serif;
-  
+  --font-sans: "SN Pro", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
@@ -17,21 +17,21 @@
 @layer base {
   :root {
     --background: #ffffff;
-    --foreground: #000000;
+    --foreground: #09090b;
     --muted: #f4f4f5;
-    --muted-foreground: #71717a;
+    --muted-foreground: #52525b;
     --border: #e4e4e7;
-    --selection: #000000;
+    --selection: #09090b;
     --selection-foreground: #ffffff;
   }
 
   .dark {
     --background: #000000;
-    --foreground: #ffffff;
+    --foreground: #fafafa;
     --muted: #18181b;
     --muted-foreground: #a1a1aa;
     --border: #27272a;
-    --selection: #ffffff;
+    --selection: #fafafa;
     --selection-foreground: #000000;
   }
 
@@ -42,6 +42,19 @@
   html,
   body {
     @apply bg-background text-foreground font-sans overflow-x-clip;
+    line-height: 1.6;
+    text-align: start;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  th {
+    text-wrap: balance;
   }
 
   /* Custom Scrollbar */
@@ -69,10 +82,64 @@
 
 @layer utilities {
   .container-minimal {
-    @apply w-full max-w-6xl mx-auto px-5 sm:px-8 lg:px-10;
+    @apply w-full max-w-5xl mx-auto px-5 sm:px-8 lg:px-10;
   }
 
   .text-cold {
-    @apply tracking-[-0.035em] leading-[1.08];
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+  }
+
+  .type-display {
+    font-size: clamp(2.5rem, 1.55rem + 3.6vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .type-page-title {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .type-article-title {
+    font-size: clamp(1.875rem, 1.35rem + 2vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  .type-lead {
+    font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    max-width: 60ch;
+    text-wrap: pretty;
+  }
+
+  .type-eyebrow {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .type-meta {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  .prose-measure {
+    max-width: 65ch;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
   }
 }
