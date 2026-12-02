@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Github, Gitlab, Mail } from "lucide-react";
+import { Github, Gitlab, Mail } from "lucide-react";
 import { socialLinks } from "@/lib/data";
 import { motion } from "framer-motion";
 
@@ -30,15 +30,13 @@ export default function Hero() {
         className="space-y-6 sm:space-y-8"
       >
         <div className="space-y-3 sm:space-y-4">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-cold">
-            Mugisha Prosper
-          </h1>
-          <p className="text-base sm:text-xl lg:text-2xl font-medium text-muted-foreground tracking-tight max-w-xl leading-relaxed">
+          <h1 className="type-display">Mugisha Prosper</h1>
+          <p className="type-lead font-medium text-muted-foreground">
             Just an Engineer.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3 sm:gap-x-8 pt-1 sm:pt-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:gap-x-8 pt-1 sm:pt-2 type-eyebrow text-muted-foreground">
           {socialLinks.map((link) => (
             <a
               key={link.label}
