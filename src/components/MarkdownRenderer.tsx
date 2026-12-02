@@ -135,7 +135,7 @@ function renderInline(text: string): ReactNode[] {
 
     if (token.startsWith("**") && token.endsWith("**") && token.length > 4) {
       return (
-        <strong key={idx} className="font-bold text-foreground">
+        <strong key={idx} className="font-semibold text-foreground">
           {renderInline(token.slice(2, -2))}
         </strong>
       );
@@ -159,7 +159,7 @@ function renderInline(text: string): ReactNode[] {
           href={href}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
-          className="text-foreground font-medium underline decoration-1 underline-offset-4 hover:text-muted-foreground transition-colors"
+          className="text-foreground font-medium underline decoration-1 underline-offset-4 hover:text-muted-foreground transition-colors break-words"
         >
           {label}
         </a>
@@ -168,6 +168,40 @@ function renderInline(text: string): ReactNode[] {
 
     return token;
   });
+}
+
+function consumeMathBlock(
+  lines: string[],
+  startIndex: number
+): { tex: string; nextIndex: number } {
+  const firstTrimmed = lines[startIndex].trim();
+  if (firstTrimmed.endsWith("$$") && firstTrimmed.length > 4) {
+    return {
+      tex: firstTrimmed.slice(2, -2).trim(),
+      nextIndex: startIndex + 1,
+    };
+  }
+
+  const mathLines: string[] = [];
+  if (firstTrimmed.length > 2) {
+    mathLines.push(firstTrimmed.slice(2));
+  }
+
+  let idx = startIndex + 1;
+  while (idx < lines.length && !lines[idx].trim().endsWith("$$")) {
+    mathLines.push(lines[idx]);
+    idx++;
+  }
+
+  if (idx < lines.length) {
+    const closingLine = lines[idx].trim();
+    if (closingLine.length > 2) {
+      mathLines.push(closingLine.slice(0, -2));
+    }
+    idx++;
+  }
+
+  return { tex: mathLines.join("\n").trim(), nextIndex: idx };
 }
 
 export default function MarkdownRenderer({ content }: { content: string }) {
@@ -188,37 +222,9 @@ export default function MarkdownRenderer({ content }: { content: string }) {
 
     // Display Math Block ($$ ... $$)
     if (trimmed.startsWith("$$")) {
-      if (trimmed.endsWith("$$") && trimmed.length > 4) {
-        elements.push(
-          <MathBlock
-            key={`math-${keyCounter++}`}
-            tex={trimmed.slice(2, -2).trim()}
-          />
-        );
-        i++;
-        continue;
-      }
-
-      const mathLines: string[] = [];
-      if (trimmed.length > 2) {
-        mathLines.push(trimmed.slice(2));
-      }
-      i++;
-      while (i < lines.length && !lines[i].trim().endsWith("$$")) {
-        mathLines.push(lines[i]);
-        i++;
-      }
-      if (i < lines.length) {
-        const closingLine = lines[i].trim();
-        if (closingLine.length > 2) {
-          mathLines.push(closingLine.slice(0, -2));
-        }
-        i++; // Skip closing $$
-      }
-
-      elements.push(
-        <MathBlock key={`math-${keyCounter++}`} tex={mathLines.join("\n").trim()} />
-      );
+      const { tex, nextIndex } = consumeMathBlock(lines, i);
+      elements.push(<MathBlock key={`math-${keyCounter++}`} tex={tex} />);
+      i = nextIndex;
       continue;
     }
 
@@ -236,14 +242,14 @@ export default function MarkdownRenderer({ content }: { content: string }) {
       elements.push(
         <div
           key={`code-${keyCounter++}`}
-          className="my-6 border border-border bg-muted/50 overflow-x-auto"
+          className="my-5 border border-border bg-muted/50 overflow-x-auto"
         >
           {language && (
-            <div className="px-4 py-1.5 border-b border-border text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+            <div className="px-3.5 py-1.5 border-b border-border font-mono type-eyebrow text-muted-foreground">
               {language}
             </div>
           )}
-          <pre className="p-4 text-sm font-mono leading-relaxed text-foreground overflow-x-auto">
+          <pre className="p-3.5 text-[0.875rem] font-mono leading-[1.65] text-foreground overflow-x-auto">
             <code>{codeLines.join("\n")}</code>
           </pre>
         </div>
@@ -256,7 +262,7 @@ export default function MarkdownRenderer({ content }: { content: string }) {
       elements.push(
         <h3
           key={`h3-${keyCounter++}`}
-          className="mt-10 mb-3 text-xl font-bold text-foreground tracking-tight"
+          className="mt-7 mb-2.5 text-xl font-bold text-foreground tracking-[-0.02em] leading-[1.25] max-w-[42ch]"
         >
           {renderInline(trimmed.slice(4))}
         </h3>
@@ -269,7 +275,7 @@ export default function MarkdownRenderer({ content }: { content: string }) {
       elements.push(
         <h2
           key={`h2-${keyCounter++}`}
-          className="mt-12 mb-4 text-2xl sm:text-3xl font-bold text-foreground tracking-tight"
+          className="mt-9 mb-3 text-2xl sm:text-[1.75rem] font-bold text-foreground tracking-[-0.025em] leading-[1.2] max-w-[38ch]"
         >
           {renderInline(trimmed.slice(3))}
         </h2>
@@ -282,7 +288,7 @@ export default function MarkdownRenderer({ content }: { content: string }) {
       elements.push(
         <h1
           key={`h1-${keyCounter++}`}
-          className="mt-12 mb-4 text-3xl sm:text-4xl font-bold text-foreground tracking-tight"
+          className="mt-9 mb-3 text-3xl sm:text-4xl font-bold text-foreground tracking-[-0.03em] leading-[1.15] max-w-[32ch]"
         >
           {renderInline(trimmed.slice(2))}
         </h1>
@@ -301,7 +307,7 @@ export default function MarkdownRenderer({ content }: { content: string }) {
       elements.push(
         <blockquote
           key={`quote-${keyCounter++}`}
-          className="my-6 pl-5 border-l-2 border-foreground text-foreground/90 italic text-lg leading-relaxed"
+          className="my-5 pl-4 border-l-2 border-foreground text-foreground/90 italic text-base sm:text-[1.0625rem] leading-[1.7] prose-measure"
         >
           {renderInline(quoteLines.join(" "))}
         </blockquote>
@@ -322,7 +328,7 @@ export default function MarkdownRenderer({ content }: { content: string }) {
       elements.push(
         <ul
           key={`ul-${keyCounter++}`}
-          className="my-5 space-y-2.5 list-disc list-outside pl-5 text-base sm:text-lg text-muted-foreground leading-relaxed"
+          className="my-4 space-y-2.5 list-disc list-outside pl-5 text-base sm:text-[1.0625rem] text-muted-foreground leading-[1.72] prose-measure"
         >
           {items.map((item, idx) => (
             <li key={idx} className="pl-1">
@@ -334,21 +340,37 @@ export default function MarkdownRenderer({ content }: { content: string }) {
       continue;
     }
 
-    // Ordered list
+    // Ordered list (supporting indented display math blocks within list items)
     if (/^\d+\.\s+/.test(trimmed)) {
-      const items: string[] = [];
+      const items: { text: string; mathBlocks: string[] }[] = [];
       while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
-        items.push(lines[i].trim().replace(/^\d+\.\s+/, ""));
+        const text = lines[i].trim().replace(/^\d+\.\s+/, "");
+        const mathBlocks: string[] = [];
         i++;
+
+        while (
+          i < lines.length &&
+          /^\s+/.test(lines[i]) &&
+          lines[i].trim().startsWith("$$")
+        ) {
+          const { tex, nextIndex } = consumeMathBlock(lines, i);
+          mathBlocks.push(tex);
+          i = nextIndex;
+        }
+
+        items.push({ text, mathBlocks });
       }
       elements.push(
         <ol
           key={`ol-${keyCounter++}`}
-          className="my-5 space-y-2.5 list-decimal list-outside pl-5 text-base sm:text-lg text-muted-foreground leading-relaxed"
+          className="my-4 space-y-3 list-decimal list-outside pl-5 text-base sm:text-[1.0625rem] text-muted-foreground leading-[1.72] prose-measure"
         >
           {items.map((item, idx) => (
             <li key={idx} className="pl-1">
-              {renderInline(item)}
+              {renderInline(item.text)}
+              {item.mathBlocks.map((tex, mIdx) => (
+                <MathBlock key={mIdx} tex={tex} />
+              ))}
             </li>
           ))}
         </ol>
@@ -359,7 +381,7 @@ export default function MarkdownRenderer({ content }: { content: string }) {
     // Horizontal rule
     if (trimmed === "---" || trimmed === "***") {
       elements.push(
-        <hr key={`hr-${keyCounter++}`} className="my-10 border-border" />
+        <hr key={`hr-${keyCounter++}`} className="my-7 border-border" />
       );
       i++;
       continue;
@@ -391,23 +413,23 @@ export default function MarkdownRenderer({ content }: { content: string }) {
       elements.push(
         <div
           key={`table-${keyCounter++}`}
-          className="my-6 overflow-x-auto border border-border/70"
+          className="my-5 overflow-x-auto border border-border/70"
         >
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+          <table className="w-full text-start border-collapse text-sm tabular-nums">
             <thead>
-              <tr className="border-b border-border/70 bg-muted/40 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+              <tr className="border-b border-border/70 bg-muted/40 font-mono type-eyebrow text-muted-foreground">
                 {headers.map((header, hIdx) => (
-                  <th key={hIdx} className="py-3 px-4 font-bold">
+                  <th key={hIdx} className="py-2.5 px-3 font-semibold">
                     {renderInline(header)}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/50 text-muted-foreground">
+            <tbody className="divide-y divide-border/50 text-muted-foreground leading-[1.55]">
               {rows.map((row, rIdx) => (
                 <tr key={rIdx}>
                   {row.map((cell, cIdx) => (
-                    <td key={cIdx} className="py-3 px-4">
+                    <td key={cIdx} className="py-2.5 px-3 align-top">
                       {renderInline(cell)}
                     </td>
                   ))}
@@ -443,12 +465,14 @@ export default function MarkdownRenderer({ content }: { content: string }) {
     elements.push(
       <p
         key={`p-${keyCounter++}`}
-        className="my-5 text-base sm:text-lg text-muted-foreground leading-relaxed"
+        className="my-4 text-base sm:text-[1.0625rem] text-muted-foreground leading-[1.72] prose-measure"
       >
         {renderInline(paragraphLines.join(" "))}
       </p>
     );
   }
 
-  return <article className="space-y-2 min-w-0 max-w-full">{elements}</article>;
+  return (
+    <article className="space-y-2 min-w-0 max-w-full">{elements}</article>
+  );
 }

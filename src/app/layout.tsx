@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
+import Header from "@/components/Header";
+import Footer from "@/components/sections/Footer";
 import { ThemeProvider } from "@/contexts/theme-context";
 import { siteConfig } from "@/lib/data";
 
@@ -128,7 +130,13 @@ export default function RootLayout({
           `}
         </Script>
         <ThemeProvider>
-          {children}
+          <div className="min-h-screen flex flex-col justify-between">
+            <div>
+              <Header />
+              {children}
+            </div>
+            <Footer />
+          </div>
         </ThemeProvider>
       </body>
     </html>

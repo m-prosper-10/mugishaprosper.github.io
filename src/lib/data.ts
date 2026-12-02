@@ -60,9 +60,18 @@ export const projects: readonly Project[] = [
     name: "Xether AI",
     href: "https://xetherai.vercel.app",
     year: "2026",
-    status: "In Dev",
+    status: "Live",
     summary:
       "Agentic systems infrastructure focused on deterministic state-graph orchestration, isolated execution sandboxes, and automated evaluations.",
+    stack: ["Systems Engineering", "Agents", "Sandboxing", "DevSecOps"],
+  },
+  {
+    name: "Linii",
+    href: "https://linii.vercel.app",
+    year: "2026",
+    status: "Live",
+    summary:
+      "AI integrated social media ",
     stack: ["Systems Engineering", "Agents", "Sandboxing", "DevSecOps"],
   },
 ];
