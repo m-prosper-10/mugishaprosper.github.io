@@ -69,7 +69,7 @@ export default function Header() {
         <div className="flex items-center justify-between gap-3 border-b border-border/70 pb-4 sm:pb-5">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] sm:tracking-[0.25em] text-foreground hover:opacity-70 transition-opacity shrink-0"
+            className="inline-flex items-center gap-2 type-eyebrow text-foreground hover:opacity-70 transition-opacity shrink-0"
           >
             <Terminal
               className="h-3.5 w-3.5 text-muted-foreground shrink-0"
@@ -81,7 +81,7 @@ export default function Header() {
           {/* Desktop Navigation */}
           <nav
             aria-label="Primary"
-            className="hidden md:flex items-center gap-7 text-[11px] font-bold uppercase tracking-[0.22em]"
+            className="hidden md:flex items-center gap-7 type-eyebrow"
           >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -150,7 +150,7 @@ export default function Header() {
             >
               <div className="space-y-8">
                 <div className="flex items-center justify-between border-b border-border/70 pb-4">
-                  <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-foreground">
+                  <span className="inline-flex items-center gap-2 type-eyebrow text-foreground">
                     <Terminal
                       className="h-3.5 w-3.5 text-muted-foreground"
                       aria-hidden="true"
@@ -179,14 +179,14 @@ export default function Header() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setSidebarOpen(false)}
-                        className={`py-4 flex items-center justify-between text-xs font-bold uppercase tracking-[0.22em] transition-colors ${
+                        className={`py-4 flex items-center justify-between type-eyebrow transition-colors ${
                           active
                             ? "text-foreground"
                             : "text-muted-foreground hover:text-foreground"
                         }`}
                       >
                         <span className="inline-flex items-center gap-3">
-                          <span className="font-mono text-[10px] text-muted-foreground/45">
+                          <span className="font-mono type-meta text-muted-foreground/65">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
                           <Icon className="h-4 w-4" aria-hidden="true" />
@@ -205,10 +205,10 @@ export default function Header() {
               </div>
 
               <div className="space-y-4 border-t border-border/70 pt-5">
-                <p className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-muted-foreground/50">
+                <p className="font-mono type-eyebrow text-muted-foreground/75">
                   Connect
                 </p>
-                <div className="flex flex-col gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
+                <div className="flex flex-col gap-3 type-eyebrow text-muted-foreground">
                   {socialLinks.map((link) => (
                     <a
                       key={link.label}
