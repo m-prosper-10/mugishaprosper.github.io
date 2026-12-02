@@ -65,8 +65,8 @@ export default function Header() {
 
   return (
     <>
-      <header className="container-minimal pt-6 sm:pt-12 pb-6 sm:pb-8">
-        <div className="flex items-center justify-between gap-3 border-b border-border/70 pb-4 sm:pb-5">
+      <header className="container-minimal pt-5 sm:pt-7 pb-0">
+        <div className="flex items-center justify-between gap-3 border-b border-border/70 pb-4">
           <Link
             href="/"
             className="inline-flex items-center gap-2 type-eyebrow text-foreground hover:opacity-70 transition-opacity shrink-0"
@@ -146,7 +146,7 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 380, damping: 36 }}
-              className="fixed top-0 right-0 bottom-0 w-72 max-w-[85vw] bg-background border-l border-border flex flex-col justify-between p-6"
+              className="fixed top-0 right-0 bottom-0 w-72 max-w-[85vw] bg-background border-l border-border flex flex-col justify-between p-5"
             >
               <div className="space-y-8">
                 <div className="flex items-center justify-between border-b border-border/70 pb-4">
@@ -179,7 +179,7 @@ export default function Header() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setSidebarOpen(false)}
-                        className={`py-4 flex items-center justify-between type-eyebrow transition-colors ${
+                        className={`py-3.5 flex items-center justify-between type-eyebrow transition-colors ${
                           active
                             ? "text-foreground"
                             : "text-muted-foreground hover:text-foreground"

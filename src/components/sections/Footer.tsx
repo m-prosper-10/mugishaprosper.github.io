@@ -16,8 +16,8 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="container-minimal pt-12 pb-10">
-      <div className="border-t border-border/70 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5 sm:gap-6 type-eyebrow text-muted-foreground">
+    <footer className="container-minimal pt-6 pb-6">
+      <div className="border-t border-border/70 pt-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5 sm:gap-6 type-eyebrow text-muted-foreground">
         <div className="flex items-center gap-3 tabular-nums">
           <span>© {currentYear}</span>
           <span className="text-border">·</span>
