@@ -75,7 +75,7 @@ export default function BlogsArchiveClient({
   return (
     <div>
       {/* Minimalist Filter & Sort Bar */}
-      <div className="py-5 border-b border-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="py-3.5 border-b border-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-1.5">
           <Tag
             className="h-3.5 w-3.5 text-muted-foreground/70 mr-1"
@@ -132,7 +132,7 @@ export default function BlogsArchiveClient({
           <section
             key={year}
             aria-label={`Posts from ${year}`}
-            className="py-10 sm:py-12 first:pt-10 last:pb-4"
+            className="py-6 sm:py-8 first:pt-6 last:pb-2"
           >
             <div className="grid grid-cols-1 sm:grid-cols-[6rem_1fr] gap-6 sm:gap-8 items-start">
               <div className="sm:sticky sm:top-8">
@@ -149,7 +149,7 @@ export default function BlogsArchiveClient({
                 {yearPosts.map((post) => (
                   <article
                     key={post.slug}
-                    className="py-7 first:pt-0 last:pb-0 group"
+                    className="py-5 first:pt-0 last:pb-0 group"
                   >
                     <Link
                       href={`/blogs/${post.slug}`}

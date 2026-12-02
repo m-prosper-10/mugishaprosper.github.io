@@ -252,7 +252,7 @@ export default function HomeTabs({
 
             <div className="flex items-center justify-between pt-1">
               <p className="text-sm text-muted-foreground tabular-nums">
-                Showing {Math.min(3, projects.length)} featured projects.
+                Showing {Math.min(5, projects.length)} featured projects.
               </p>
               <Link
                 href="/projects"

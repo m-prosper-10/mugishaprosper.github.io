@@ -60,9 +60,9 @@ export default async function ResearchDetailPage({
       : null;
 
   return (
-    <main className="container-minimal pt-6 sm:pt-12 pb-12">
+    <main className="container-minimal pt-6 sm:pt-8 pb-6">
       <div className="max-w-3xl">
-        <div className="mb-4 sm:mb-6">
+        <div className="mb-4 sm:mb-5">
           <Link
             href="/research"
             className="inline-flex items-center gap-2 type-eyebrow text-muted-foreground hover:text-foreground transition-colors group"
@@ -75,7 +75,7 @@ export default async function ResearchDetailPage({
           </Link>
         </div>
 
-        <header className="space-y-5 pb-8 sm:pb-10 mb-8 sm:mb-10 border-b border-border/70">
+        <header className="space-y-4 pb-6 sm:pb-7 mb-6 sm:mb-7 border-b border-border/70">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3 font-mono type-meta text-muted-foreground/85">
               <span className="inline-flex items-center gap-1.5">
@@ -149,12 +149,12 @@ export default async function ResearchDetailPage({
         {(olderItem || newerItem) && (
           <nav
             aria-label="Adjacent research items"
-            className="mt-16 pt-10 border-t border-border/70 grid grid-cols-1 sm:grid-cols-2 gap-6"
+            className="mt-10 pt-6 border-t border-border/70 grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
             {olderItem ? (
               <Link
                 href={`/research/${olderItem.slug}`}
-                className="group block space-y-1.5 p-4 border border-border/60 hover:border-foreground/40 transition-colors"
+                className="group block space-y-1.5 p-3.5 border border-border/60 hover:border-foreground/40 transition-colors"
               >
                 <span className="inline-flex items-center gap-1.5 font-mono type-eyebrow text-muted-foreground">
                   <ArrowLeft
@@ -174,7 +174,7 @@ export default async function ResearchDetailPage({
             {newerItem && (
               <Link
                 href={`/research/${newerItem.slug}`}
-                className="group block space-y-1.5 p-4 border border-border/60 hover:border-foreground/40 transition-colors sm:text-right"
+                className="group block space-y-1.5 p-3.5 border border-border/60 hover:border-foreground/40 transition-colors sm:text-right"
               >
                 <span className="inline-flex items-center sm:justify-end gap-1.5 font-mono type-eyebrow text-muted-foreground">
                   <span>Next Research</span>
