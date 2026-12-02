@@ -2,7 +2,13 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowDownWideNarrow, ArrowUpNarrowWide, Calendar, Clock, Tag } from "lucide-react";
+import {
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
+  Calendar,
+  Clock,
+  Tag,
+} from "lucide-react";
 import type { BlogPostMeta } from "@/lib/blogs";
 
 type SortMode = "newest" | "oldest";
@@ -71,7 +77,10 @@ export default function BlogsArchiveClient({
       {/* Minimalist Filter & Sort Bar */}
       <div className="py-5 border-b border-border/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-1.5">
-          <Tag className="h-3.5 w-3.5 text-muted-foreground/50 mr-1" aria-hidden="true" />
+          <Tag
+            className="h-3.5 w-3.5 text-muted-foreground/70 mr-1"
+            aria-hidden="true"
+          />
           {mainTopics.map((tag) => {
             const active = selectedTag === tag;
             return (
@@ -79,7 +88,7 @@ export default function BlogsArchiveClient({
                 key={tag}
                 type="button"
                 onClick={() => setSelectedTag(tag)}
-                className={`text-[10px] font-bold uppercase tracking-[0.16em] px-2.5 py-1 border transition-colors cursor-pointer ${
+                className={`text-xs font-medium tracking-[0.04em] px-2.5 py-1 border transition-colors cursor-pointer ${
                   active
                     ? "bg-foreground text-background border-foreground"
                     : "bg-transparent text-muted-foreground border-border/70 hover:text-foreground hover:border-foreground/40"
@@ -103,7 +112,7 @@ export default function BlogsArchiveClient({
                 key={option.value}
                 type="button"
                 onClick={() => setSortBy(option.value)}
-                className={`inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-[0.16em] px-2.5 py-1 border transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.04em] px-2.5 py-1 border transition-colors cursor-pointer ${
                   active
                     ? "bg-foreground text-background border-foreground"
                     : "bg-transparent text-muted-foreground border-border/70 hover:text-foreground hover:border-foreground/40"
@@ -125,12 +134,12 @@ export default function BlogsArchiveClient({
             aria-label={`Posts from ${year}`}
             className="py-10 sm:py-12 first:pt-10 last:pb-4"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-[5.5rem_1fr] gap-6 sm:gap-8 items-start">
+            <div className="grid grid-cols-1 sm:grid-cols-[6rem_1fr] gap-6 sm:gap-8 items-start">
               <div className="sm:sticky sm:top-8">
-                <h2 className="text-xs font-mono font-bold uppercase tracking-[0.25em] text-foreground/80">
+                <h2 className="font-mono text-sm font-bold tracking-[0.14em] tabular-nums text-foreground/85">
                   {year}
                 </h2>
-                <p className="text-[10px] font-mono uppercase tracking-[0.18em] text-muted-foreground/45 mt-1">
+                <p className="font-mono type-meta text-muted-foreground/70 mt-1">
                   {yearPosts.length}{" "}
                   {yearPosts.length === 1 ? "post" : "posts"}
                 </p>
@@ -146,7 +155,7 @@ export default function BlogsArchiveClient({
                       href={`/blogs/${post.slug}`}
                       className="block space-y-2.5"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-muted-foreground/55">
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono type-meta text-muted-foreground/80">
                         <span className="inline-flex items-center gap-1.5">
                           <Calendar className="h-3 w-3" aria-hidden="true" />
                           <time dateTime={post.date}>{post.formattedDate}</time>
@@ -157,12 +166,12 @@ export default function BlogsArchiveClient({
                         </span>
                       </div>
 
-                      <h3 className="text-xl sm:text-2xl font-bold text-foreground group-hover:underline decoration-1 underline-offset-6 transition-colors leading-snug">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-foreground group-hover:underline decoration-1 underline-offset-6 transition-colors leading-snug">
                         {post.title}
                       </h3>
 
                       {post.summary && (
-                        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                        <p className="text-base text-muted-foreground leading-[1.65] prose-measure">
                           {post.summary}
                         </p>
                       )}
@@ -172,7 +181,7 @@ export default function BlogsArchiveClient({
                           {post.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="text-[10px] font-bold uppercase tracking-[0.16em] px-2 py-0.5 bg-muted/60 text-muted-foreground border border-border/80"
+                              className="text-xs font-medium tracking-[0.02em] px-2 py-0.5 bg-muted/60 text-muted-foreground border border-border/80"
                             >
                               {tag}
                             </span>
